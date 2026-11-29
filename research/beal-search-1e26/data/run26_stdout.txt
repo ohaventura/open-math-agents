@@ -1,0 +1,1 @@
+N=10^26 |Q|=3326106 solutions(incl. duplicates across cases)=37957 [c1 14981, c2 1298, c3a 259, c3b 21419] COPRIME=0 time=16130.0s
