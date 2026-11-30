@@ -1,0 +1,1 @@
+K=168 odd=1 survivors=66538  caseA 11230.1s  total 11241.6s

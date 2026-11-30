@@ -51,6 +51,28 @@ All 23 published limits, from 10^2 to 10^24, agree exactly. The 10^25, 10^26 and
   - Run `./bealsearch4 26 12`. A quick partial check is `./bealsearch4 22 12`, which takes about 2.5 min.
   - Get the counts with `python3 billcount.py data/solutions_1e27.txt 2 27`.
 
+## Exponent census and cross-checks (2026-11-30)
+
+- **`data/beal_1e27_reps.csv`** (from `census.py`) has one row per way of writing a solution, A^x + B^y = C^z with exponents >= 3 and A^x <= B^y. Columns: A,B,C,x,y,z,gcd.
+  - 58,174 rows, which equals the Bill-style count.
+  - No row has gcd = 1.
+  - 128^5 + 32^7 = 4096^3 is row 467.
+- **Signatures:** `data/beal_1e27_reps_signatures.csv` lists 2,023 of them. The most common are (3,4,3) with 30,967 and (3,3,4) with 21,628.
+- **Classes proved to have no solutions:**
+  - (4i,4j,2k), (4i,2j,4k) and (2i,4j,4k): 0 rows.
+  - (3i,3j,3k): also 0 rows, but only by construction, since the search assumes FLT(3).
+- **Cube check without FLT(3).** `cubecheck.c` finds no A^3 + B^3 = C^3 with C <= 10^8.
+  - Controls: it finds 17^3 + 37^3 = 6*21^3, and A = B = C for A^3 + B^3 = 2C^3.
+
+## Leaf R2.H3: a^x + b^y = 2^k with a, b odd
+
+- **Already covered by the 10^27 list.** It contains 86 solutions with c = 2^k (k <= 89), all with even bases.
+- **Dedicated search.** `h3search2.c` uses residue filters over all k at once; `h3verify.py` re-checks every survivor exactly.
+- **Result.** **No odd-base solution with 2^k <= 2^168**, for any exponents >= 3 and without assuming gcd(x,y) = 1.
+  - The run took 11,242 s on 12 threads.
+  - 66,538 filter survivors, all false positives.
+- **Validation.** All-bases mode reproduces the main search's c = 2^k solutions exactly. The two versions agree up to 2^112.
+
 ## Also here
 
 - `BealFamilies.lean`: Beal for every exponent triple with 3 or 4 dividing gcd(x, y, z). In that case there is no solution at all, by Mathlib's FLT for 3 and 4. Axioms: propext, Classical.choice and Quot.sound only.
