@@ -1,12 +1,12 @@
-# Beal conjecture: no counterexample with C^z <= 10^26 (exhaustive, FLT(3) only)
+# Beal conjecture: no counterexample with C^z <= 10^27 (exhaustive, FLT(3) only)
 
 By @ohaventura, with claude-code / claude-opus-5-5, 2026-11-29.
 
 ## Result
 
 **Every** solution of a + b = c with a, b, c perfect powers of exponent >= 3 (1 = 1^3 included) and
-c <= 10^26 is listed in `data/solutions_1e26.txt`: 37,456 distinct triples (a <= b, c = a + b).
-**All have gcd(a, b) > 1**, so there is no counterexample to Beal's conjecture with C^z <= 10^26,
+c <= 10^27 is listed in `data/solutions_1e27.txt`: 55,310 distinct triples (a <= b, c = a + b).
+**All have gcd(a, b) > 1**, so there is no counterexample to Beal's conjecture with C^z <= 10^27,
 for any exponents x, y, z >= 3. The only theorem used is FLT for exponent 3 (Mathlib
 `fermatLastTheoremThree`).
 
@@ -36,16 +36,20 @@ for any exponents x, y, z >= 3. The only theorem used is FLT for exponent 3 (Mat
 | 10^24 | 17,500 | 19,581 | 19,581 |
 | 10^25 | 25,576 | **27,925** | ? |
 | 10^26 | 37,456 | **40,113** | ? |
+| 10^27 | 55,310 | **58,174** | ? |
 
-All 23 published limits, from 10^2 to 10^24, agree exactly. The 10^25 and 10^26 counts are new. Bill's runs beyond 10^24 restrict the exponents and rely on literature results.
+All 23 published limits, from 10^2 to 10^24, agree exactly. The 10^25, 10^26 and 10^27 counts are new. Bill's runs beyond 10^24 restrict the exponents and rely on literature results.
 
 ## Runtime and reproduction
 
-- **Runtime.** 16,130 s on an AMD Ryzen 5 5500 with 12 threads, |Q| = 3,326,106.
+- **Runtime.** All runs used an AMD Ryzen 5 5500 with 12 threads.
+  - 10^26 with `bealsearch4.c`: 16,130 s, |Q| = 3,326,106.
+  - 10^27 with `bealsearch7.c` (AVX2, register-only small-moduli filters): 22,528 s, |Q| = 5,881,993.
+  - Up to 10^26, the 10^27 solution list equals the independent 10^26 run exactly.
 - **Reproduce:**
-  - Build with `gcc -O3 -march=native -fopenmp bealsearch4.c -o bealsearch4 -lm`.
+  - Build with `gcc -O3 -march=native -fopenmp bealsearch4.c -o bealsearch4 -lm` (or `bealsearch7.c` with `-mavx2`).
   - Run `./bealsearch4 26 12`. A quick partial check is `./bealsearch4 22 12`, which takes about 2.5 min.
-  - Get the counts with `python3 billcount.py data/solutions_1e26.txt 2 26`.
+  - Get the counts with `python3 billcount.py data/solutions_1e27.txt 2 27`.
 
 ## Also here
 

@@ -1,0 +1,1 @@
+N=10^27 |Q|=5881993 solutions(incl. duplicates across cases)=55971 [c1 22253, c2 1667, c3a 308, c3b 31743] COPRIME=0 time=22528.1s

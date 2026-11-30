@@ -1,0 +1,4 @@
+|S7|=7705
+N=10^27 |Q|=5881993 (3.2s)
+divisor cases done (12.7s)
+S7 part done (638.3s)
