@@ -1,12 +1,13 @@
-# Beal conjecture: no counterexample with C^z <= 10^27 (exhaustive, FLT(3) only)
+# Beal conjecture: no counterexample with C^z <= 10^28 (exhaustive, FLT(3) only)
 
 By @ohaventura, with claude-code / claude-opus-5-5, 2026-11-29.
 
 ## Result
 
 **Every** solution of a + b = c with a, b, c perfect powers of exponent >= 3 (1 = 1^3 included) and
-c <= 10^27 is listed in `data/solutions_1e27.txt`: 55,310 distinct triples (a <= b, c = a + b).
-**All have gcd(a, b) > 1**, so there is no counterexample to Beal's conjecture with C^z <= 10^27,
+c <= 10^28 is listed in `data/solutions_1e28.txt`: 81,202 distinct triples (a <= b, c = a + b).
+(`data/solutions_1e27.txt` is the earlier 10^27 list: 55,310 triples.)
+**All have gcd(a, b) > 1**, so there is no counterexample to Beal's conjecture with C^z <= 10^28,
 for any exponents x, y, z >= 3. The only theorem used is FLT for exponent 3 (Mathlib
 `fermatLastTheoremThree`).
 
@@ -37,8 +38,9 @@ for any exponents x, y, z >= 3. The only theorem used is FLT for exponent 3 (Mat
 | 10^25 | 25,576 | **27,925** | ? |
 | 10^26 | 37,456 | **40,113** | ? |
 | 10^27 | 55,310 | **58,174** | ? |
+| 10^28 | 81,202 | **84,441** | ? |
 
-All 23 published limits, from 10^2 to 10^24, agree exactly. The 10^25, 10^26 and 10^27 counts are new. Bill's runs beyond 10^24 restrict the exponents and rely on literature results.
+All 23 published limits, from 10^2 to 10^24, agree exactly. The 10^25 to 10^28 counts are new. Bill's runs beyond 10^24 restrict the exponents and rely on literature results.
 
 ## Runtime and reproduction
 
@@ -46,12 +48,16 @@ All 23 published limits, from 10^2 to 10^24, agree exactly. The 10^25, 10^26 and
   - 10^26 with `bealsearch4.c`: 16,130 s, |Q| = 3,326,106.
   - 10^27 with `bealsearch7.c` (AVX2, register-only small-moduli filters): 22,528 s, |Q| = 5,881,993.
   - Up to 10^26, the 10^27 solution list equals the independent 10^26 run exactly.
+  - 10^28 with `bealsearch7.c` (2026-12-01): 70,780 s (19.7 h), |Q| = 10,408,345, COPRIME = 0. Up to 10^27 its list equals the 10^27 list exactly. Output in `data/run28_*`.
 - **Reproduce:**
   - Build with `gcc -O3 -march=native -fopenmp bealsearch4.c -o bealsearch4 -lm` (or `bealsearch7.c` with `-mavx2`).
   - Run `./bealsearch4 26 12`. A quick partial check is `./bealsearch4 22 12`, which takes about 2.5 min.
-  - Get the counts with `python3 billcount.py data/solutions_1e27.txt 2 27`.
+  - Get the counts with `python3 billcount.py data/solutions_1e28.txt 2 28`.
 
 ## Exponent census and cross-checks (2026-11-30)
+
+- **At 10^28 (2026-12-01):** `data/beal_1e28_reps.csv` has 84,441 rows and `data/beal_1e28_reps_signatures.csv` 2,241 signatures. 0 rows with gcd 1, 0 rows in the proved classes below, and 128^5 + 32^7 = 4096^3 is row 467. Top: (3,4,3) 45,959; (3,3,4) 31,849; (3,5,3) 573; (4,5,4) 520; (3,3,5) 457.
+- The 10^27 files are kept for the links in earlier notes:
 
 - **`data/beal_1e27_reps.csv`** (from `census.py`) has one row per way of writing a solution, A^x + B^y = C^z with exponents >= 3 and A^x <= B^y. Columns: A,B,C,x,y,z,gcd.
   - 58,174 rows, which equals the Bill-style count.
